@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Gussa Khatam</title>
+<meta name="claude:search" content="A pink, girly Hinglish apology page with soft cartoon animations. She opens a gift, pops angry emojis, tries to catch a NO button that never stays still while YES stays put, then reads a heartfelt, honest sorry and taps hearts to reveal sweet and funny lines. Pastel pink and lavender, with clouds, stars and dancing mascots.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#ffd9ec;--bg2:#e9dcff;--ink:#5a2145;--soft:#8c5e7e;--card:#fffafcea;--pk:#ff5fa2;--lav:#b58cff;--yel:#ffd36e;--line:#ffb8d8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#3a1535;--bg2:#251b45;--ink:#ffe8f4;--soft:#d9aecb;--card:#4a2248ea;--pk:#ff7ab4;--lav:#c4a3ff;--line:#7a3f74;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#3a1535;--bg2:#251b45;--ink:#ffe8f4;--soft:#d9aecb;--card:#4a2248ea;--pk:#ff7ab4;--lav:#c4a3ff;--line:#7a3f74;color-scheme:dark}
+html,body{height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,var(--bg1),var(--bg2));color:var(--ink);font-family:"Baloo 2","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(135px + env(safe-area-inset-bottom,0px));z-index:3}
+.scr.on{display:flex}
+.scr.long{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wrap{margin:auto 0;width:100%;max-width:440px}
+h1{font-size:1.7rem;margin:.2em 0;color:var(--pk)}
+p{margin:.4em 0;color:var(--soft);max-width:420px}
+button{font:inherit;border:0;cursor:pointer;font-weight:800;border-radius:999px;color:#fff;background:var(--pk);padding:12px 24px;box-shadow:0 5px 0 #c43a7a;transition:transform .1s;margin:4px}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #c43a7a}
+button.y{background:var(--lav);box-shadow:0 5px 0 #7d55d1}
+.gift{font-size:5rem;background:none;box-shadow:none;padding:0;animation:wob 1.6s ease-in-out infinite}
+.gift:active{transform:none;box-shadow:none}
+@keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+/* background cartoon layer */
+.bgl{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.cl{position:absolute;width:120px;height:44px;border-radius:44px;background:#fff9;animation:dr linear infinite}
+.cl::before,.cl::after{content:"";position:absolute;background:#fff9;border-radius:50%}
+.cl::before{width:50px;height:50px;left:18px;top:-24px}.cl::after{width:38px;height:38px;left:60px;top:-16px}
+@keyframes dr{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+.st{position:absolute;font-size:1.1rem;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.6) rotate(20deg)}}
+.mas{position:absolute;bottom:calc(6px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:space-around;font-size:2.2rem}
+.mas span{display:inline-block;animation:dn 1.2s ease-in-out infinite}
+.mas span:nth-child(2){animation-delay:.2s}.mas span:nth-child(3){animation-delay:.4s}.mas span:nth-child(4){animation-delay:.6s}.mas span:nth-child(5){animation-delay:.8s}
+@keyframes dn{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+#mas{position:fixed;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:94px;z-index:6;pointer-events:none}
+#mas svg{width:94px;overflow:visible;display:block;animation:bob 1.8s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-6px) scaleY(1.03)}}
+#mas.jump svg{animation:jmp .6s ease-out}
+@keyframes jmp{0%{transform:translateY(0)}40%{transform:translateY(-44px) scale(1.08,.95)}100%{transform:translateY(0)}}
+#mas.dance svg{animation:dc .45s ease-in-out infinite alternate}
+@keyframes dc{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(-14px)}}
+#mas .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#mas .armL,#mas .armR{transform-box:fill-box;transform-origin:50% 100%}
+#mas.cheer .armL,#mas.dance .armL{animation:wl .4s ease-in-out infinite}
+#mas.cheer .armR,#mas.dance .armR{animation:wr .4s ease-in-out infinite}
+@keyframes wl{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(-70deg)}}
+@keyframes wr{0%,100%{transform:rotate(25deg)}50%{transform:rotate(70deg)}}
+#mas .mop{display:none}
+#mas.happy .mop,#mas.dance .mop,#mas.cheer .mop,#mas.jump .mop{display:inline}
+#mas.happy .msm,#mas.dance .msm,#mas.cheer .msm,#mas.jump .msm{display:none}
+#bub{position:fixed;right:10px;bottom:calc(112px + env(safe-area-inset-bottom,0px));max-width:min(230px,72vw);background:var(--card);border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-weight:700;font-size:.9rem;z-index:6;pointer-events:none;color:var(--ink);text-align:left;display:none}
+#bub::after{content:"";position:absolute;right:40px;bottom:-14px;border:8px solid transparent;border-top-color:var(--line)}
+#bub.pp{animation:pp .25s ease-out}
+@keyframes pp{from{transform:scale(.7);opacity:0}}
+#pals{position:fixed;left:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;z-index:6;pointer-events:none}
+#pals svg{width:64px;display:block;overflow:visible;animation:bob 2.1s ease-in-out infinite;transform-origin:50% 100%}
+#pals svg:nth-child(2){animation-delay:.35s}
+#pals.jump svg{animation:jmp .6s ease-out}
+#pals.jump svg:nth-child(2){animation-delay:.12s}
+#pals.dance svg,#pals.cheer svg{animation:dc .45s ease-in-out infinite alternate}
+#pals.dance svg:nth-child(2),#pals.cheer svg:nth-child(2){animation-direction:alternate-reverse}
+#pals .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+#mute{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:9;margin:0;padding:6px 11px;font-size:1rem;box-shadow:0 3px 0 #c43a7a}
+.meter{width:min(340px,86vw);height:18px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0;border:2px solid var(--ink)}
+.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--yel),#ff4f6d);transition:width .35s}
+.fl{position:fixed;bottom:-70px;font-size:2.6rem;z-index:2;animation:rise linear forwards;user-select:none;line-height:1;pointer-events:none}
+.fl.hit{pointer-events:auto;cursor:pointer;z-index:4;filter:drop-shadow(0 4px 6px #0003);touch-action:manipulation}
+.fl.heart{opacity:.9}
+@keyframes rise{to{transform:translateY(-120vh) rotate(25deg)}}
+.boom{position:fixed;font-size:2.6rem;z-index:5;pointer-events:none;animation:boom .7s ease-out forwards}
+@keyframes boom{to{transform:translateY(-60px) scale(1.8);opacity:0}}
+.arena{position:relative;width:min(440px,94vw);height:min(52vh,400px);margin-top:12px;background:var(--card);border-radius:24px;border:3px solid var(--line);overflow:hidden;touch-action:none}
+#yes{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(1);transition:transform .25s;font-size:1.1rem;z-index:2}
+#no{position:absolute;left:10px;top:10px;margin:0;background:#9a8fa8;box-shadow:0 4px 0 #6d6479;padding:9px 16px;transition:left .15s,top .15s;touch-action:none}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:20px 18px;text-align:left;line-height:1.65;white-space:pre-line;animation:up .7s ease-out;margin-bottom:14px;color:var(--ink)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+</style>
+</head>
+<body>
+<div class="bgl" id="bgl"></div>
+<button id="mute" aria-label="Sound on/off">🔊</button>
+<div id="bub"></div>
+<div id="pals">
+<svg viewBox="0 0 80 80" aria-hidden="true">
+<path d="M34 22 Q32 10 38 14 Q40 6 44 14 Q50 10 46 22" fill="#ffd23f" stroke="#d9a400" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="32" cy="76" rx="7" ry="3.5" fill="#ff9a3c"/><ellipse cx="48" cy="76" rx="7" ry="3.5" fill="#ff9a3c"/>
+<circle cx="40" cy="48" r="27" fill="#ffe27a" stroke="#d9a400" stroke-width="3"/>
+<ellipse cx="14" cy="52" rx="6" ry="10" transform="rotate(25 14 52)" fill="#ffd23f" stroke="#d9a400" stroke-width="2.5"/><ellipse cx="66" cy="52" rx="6" ry="10" transform="rotate(-25 66 52)" fill="#ffd23f" stroke="#d9a400" stroke-width="2.5"/>
+<g class="eyes"><ellipse cx="30" cy="44" rx="3.5" ry="5" fill="#3a2a10"/><ellipse cx="50" cy="44" rx="3.5" ry="5" fill="#3a2a10"/><circle cx="31.2" cy="42" r="1.3" fill="#fff"/><circle cx="51.2" cy="42" r="1.3" fill="#fff"/></g>
+<path d="M35 52 L45 52 L40 59 Z" fill="#ff9a3c" stroke="#d96a00" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="21" cy="54" r="4" fill="#ff8aa8" opacity=".5"/><circle cx="59" cy="54" r="4" fill="#ff8aa8" opacity=".5"/>
+</svg>
+<svg viewBox="0 0 80 80" aria-hidden="true">
+<path d="M12 72 Q8 42 22 27 Q40 10 58 27 Q72 42 68 72 Q62 78 56 72 Q50 78 44 72 Q38 78 32 72 Q26 78 20 72 Q16 78 12 72Z" fill="#d9c2ff" stroke="#8b62d8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M40 6 l2.6 5.2 5.7 .8 -4.1 4 1 5.7 -5.2 -2.7 -5.2 2.7 1 -5.7 -4.1 -4 5.7 -.8z" fill="#ffd36e" stroke="#d9a400" stroke-width="2" stroke-linejoin="round"/>
+<g class="eyes"><ellipse cx="30" cy="46" rx="4.5" ry="6" fill="#2b1a4d"/><ellipse cx="50" cy="46" rx="4.5" ry="6" fill="#2b1a4d"/><circle cx="31.5" cy="43.5" r="1.7" fill="#fff"/><circle cx="51.5" cy="43.5" r="1.7" fill="#fff"/></g>
+<path d="M35 56 Q40 62 45 56" fill="none" stroke="#2b1a4d" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="22" cy="56" r="4.5" fill="#ff8aa8" opacity=".5"/><circle cx="58" cy="56" r="4.5" fill="#ff8aa8" opacity=".5"/>
+</svg>
+</div>
+<div id="mas"><svg viewBox="0 0 100 110" aria-hidden="true">
+<g stroke="#d9588f" stroke-width="3"><ellipse cx="29" cy="20" rx="10" ry="20" transform="rotate(-14 29 20)" fill="#ff9fcb"/><ellipse cx="71" cy="20" rx="10" ry="20" transform="rotate(14 71 20)" fill="#ff9fcb"/>
+<ellipse cx="38" cy="102" rx="12" ry="6" fill="#ff9fcb"/><ellipse cx="62" cy="102" rx="12" ry="6" fill="#ff9fcb"/></g>
+<ellipse cx="29" cy="22" rx="4.5" ry="12" transform="rotate(-14 29 22)" fill="#ffd3e6"/><ellipse cx="71" cy="22" rx="4.5" ry="12" transform="rotate(14 71 22)" fill="#ffd3e6"/>
+<g class="armL"><ellipse cx="15" cy="72" rx="8" ry="12" transform="rotate(20 15 72)" fill="#ff9fcb" stroke="#d9588f" stroke-width="3"/></g>
+<g class="armR"><ellipse cx="85" cy="72" rx="8" ry="12" transform="rotate(-20 85 72)" fill="#ff9fcb" stroke="#d9588f" stroke-width="3"/></g>
+<circle cx="50" cy="66" r="34" fill="#ff9fcb" stroke="#d9588f" stroke-width="3"/>
+<ellipse cx="50" cy="82" rx="19" ry="13" fill="#ffe3f0"/>
+<g class="eyes"><ellipse cx="38" cy="58" rx="5.5" ry="7.5" fill="#3a1a33"/><ellipse cx="62" cy="58" rx="5.5" ry="7.5" fill="#3a1a33"/><circle cx="40" cy="55" r="2" fill="#fff"/><circle cx="64" cy="55" r="2" fill="#fff"/></g>
+<circle cx="28" cy="68" r="5" fill="#ff5fa2" opacity=".45"/><circle cx="72" cy="68" r="5" fill="#ff5fa2" opacity=".45"/>
+<path class="msm" d="M43 69 Q50 77 57 69" fill="none" stroke="#3a1a33" stroke-width="2.5" stroke-linecap="round"/>
+<path class="mop" d="M42 68 Q50 84 58 68 Z" fill="#c2325f" stroke="#3a1a33" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(72 38) rotate(20)"><path d="M0 0 L-12 -8 L-12 8 Z M0 0 L12 -8 L12 8 Z" fill="#b58cff" stroke="#7d55d1" stroke-width="2" stroke-linejoin="round"/><circle r="3.5" fill="#ffd36e"/></g>
+</svg></div>
+
+<div class="scr on" id="s0">
+<button class="gift" id="gift" aria-label="Open">🎁</button>
+<h1 id="h0">Aapke liye kuch hai…</h1>
+<p>Dheere se tap karo. Dar mat, isme bomb nahi hai. Shayad.</p>
+</div>
+
+<div class="scr" id="s1">
+<h1>Gussa Pakdo 😤</h1>
+<p>Jitne bhi gusse wale emoji udd rahe hain, unpe tap karke phod do.</p>
+<div class="meter"><i id="mt"></i></div>
+<div style="font-weight:800">Gussa meter: <span id="pc">100</span>%</div>
+<div id="line" style="min-height:2.6em;font-weight:700;margin-top:6px">Chalo, shuru karo!</div>
+</div>
+
+<div class="scr" id="s2">
+<h1>Ab sach sach batao</h1>
+<p>Gussa khatam hua?</p>
+<div class="arena" id="arena"><button id="yes" class="y">HAAN, KHATAM 😊</button><button id="no">Nahi</button></div>
+<div id="qn" style="margin-top:10px;font-weight:700;min-height:2.8em">Ek hint: NO ko pakadna impossible hai 😏</div>
+</div>
+
+<div class="scr" id="s3"><div class="wrap">
+<div class="card" id="msg"></div>
+<div style="text-align:center"><button id="more">Ek aur baat bolni thi… 💭</button></div>
+</div></div>
+
+<div class="scr long" id="s4"><div class="wrap">
+<div class="card" id="sorry"></div>
+<div style="text-align:center;margin:10px 0">
+<p style="margin:0 auto 8px;font-weight:700;color:var(--ink)">Chalo accha, ab bol do. Yahan tak aayi ho toh maaf kar diya na? 🥹</p>
+<button id="fg" class="y">Haan, maaf kiya 💛</button>
+<div id="fgT" style="margin:10px 0;font-weight:700;white-space:pre-line"></div></div>
+</div></div>
+
+<script>
+var NAME = ""; // yahan uska naam likho, jaise "Priya"
+var $ = function(i){ return document.getElementById(i); };
+function show(n){ document.querySelectorAll(".scr").forEach(function(s){ s.classList.remove("on"); }); $("s" + n).classList.add("on");
+  var T = ["Hii! Gift kholo na 🎁","Zor se phodo! Cheer cheer 💪","NO ko pakad ke dikhao 😏","Dekha? Gussa gaya 😌","Dil se likha hai, please padho 🥺"];
+  if (n === 1 || n === 2) SFX.page();
+  if (T[n]) mood(T[n], n === 1 ? "cheer" : (n === 0 || n === 3) ? "happy" : ""); }
+function r(a, b){ return a + Math.random() * (b - a); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+if (NAME) $("h0").textContent = NAME + ", aapke liye kuch hai…";
+
+/* background cartoon: clouds + twinkling stars */
+(function(){ var g = $("bgl"), i;
+  for (i = 0; i < 4; i++){ var c = document.createElement("div"); c.className = "cl"; c.style.top = (6 + i * 17) + "%"; c.style.animationDuration = (30 + i * 9) + "s"; c.style.animationDelay = (-i * 11) + "s"; g.appendChild(c); }
+  for (i = 0; i < 14; i++){ var s = document.createElement("div"); s.className = "st"; s.textContent = pick(["✨","⭐","💫","🌸"]); s.style.left = r(2, 94) + "%"; s.style.top = r(3, 80) + "%"; s.style.animationDelay = r(0, 2.4) + "s"; g.appendChild(s); }
+})();
+
+var angry = ["😡","😤","😠","💢","😾","🤬","😒"], nice = ["💖","🌸","🎀","🦋","✨","🍭","💗","🧁"];
+function fly(e, cls, dur){
+  var d = document.createElement("div"); d.className = "fl " + (cls || ""); d.textContent = e;
+  d.style.left = r(2, 88) + "vw"; d.style.animationDuration = (dur || r(5, 9)) + "s";
+  document.body.appendChild(d); d.addEventListener("animationend", function(){ d.remove(); }); return d;
+}
+function boom(x, y, e){ var b = document.createElement("div"); b.className = "boom"; b.textContent = e; b.style.left = x + "px"; b.style.top = y + "px"; document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 800); }
+function rain(){ SFX.heart(); for (var i = 0; i < 40; i++) setTimeout(function(){ fly(pick(nice), "heart", r(4, 8)); }, i * 110); }
+
+$("gift").onclick = function(){ SFX.open();
+  for (var i = 0; i < 28; i++) setTimeout(function(){ fly(pick(angry.concat(["💔","😞","🥺"])), "", r(1.6, 3)); }, i * 45);
+  mood("Whoa! Gusse wale emoji bhaag gaye 😆", "jump"); setTimeout(function(){ show(1); startGame(); }, 900);
+};
+
+var meter = 100, active = false, lines = ["Office wala gussa? Phod diya 💥","Woh baat jo dil mein atki thi, gayi ✌️","Traffic ka gussa bhi gaya 🚦","Ek aur gaya, aap toh pro ho!","Thoda aur, gussa ghabra gaya hai 😆","Jo bhi hua, aap us se badi ho 💪","Aakhri wale ko zor se maaro 😤","Bas ek aur… 🥹"];
+function startGame(){
+  active = true;
+  (function spawn(){
+    if (!active) return;
+    var e = fly(pick(angry), "hit", r(4.5, 7.5));
+    e.onpointerdown = function(ev){
+      ev.preventDefault(); if (!e.parentNode) return; SFX.pop();
+      boom(ev.clientX - 20, ev.clientY - 20, "💥"); e.remove();
+      meter = Math.max(0, meter - 10); $("mt").style.width = meter + "%"; $("pc").textContent = meter;
+      $("line").textContent = meter === 0 ? "Gussa zero! Ab ek sawal 😌" : lines[(100 - meter) / 10 - 1];
+      fly(pick(nice), "heart", r(4, 7)); if (meter > 0) mood(pick(["Boom! 💥","Waah, kya nishana 🎯","Aur ek gaya!","Aise hi, aise hi 💪"]), "jump");
+      if (meter === 0){ active = false; setTimeout(function(){ show(2); }, 900); }
+    };
+    setTimeout(spawn, 520);
+  })();
+}
+
+var no = $("no"), yes = $("yes"), arena = $("arena"), tries = 0, scale = 1, last = 0;
+var nol = ["Pakad ke dikhao 😏","Arre kahan ja raha hai!","Haha, miss!","NO ko aaj bhi chutti nahi mili","Itna mat bhaago NO 😅","YES ko dekho, kitna bada ho gaya","Aapse nahi hoga 😎","Koshish jaari rakho 🏃","NO ka WiFi bhi tez hai"];
+function dodge(px, py){
+  var now = Date.now(); if (now - last < 160) return; last = now;
+  tries++; scale = Math.min(1.5, 1 + tries * 0.03); yes.style.transform = "translate(-50%,-50%) scale(" + scale + ")";
+  var ar = arena.getBoundingClientRect(), nw = no.offsetWidth, nh = no.offsetHeight, yr = yes.getBoundingClientRect(), x, y, k = 0, ok;
+  do {
+    x = r(4, ar.width - nw - 4); y = r(4, ar.height - nh - 4);
+    var cx = ar.left + x + nw / 2, cy = ar.top + y + nh / 2;
+    ok = !(cx + nw / 2 > yr.left - 8 && cx - nw / 2 < yr.right + 8 && cy + nh / 2 > yr.top - 8 && cy - nh / 2 < yr.bottom + 8);
+    if (ok && px !== undefined) ok = Math.hypot(cx - px, cy - py) > 130;
+    k++;
+  } while (!ok && k < 40);
+  no.style.left = x + "px"; no.style.top = y + "px";
+  $("qn").textContent = nol[(tries - 1) % nol.length] + "\nNO ko pakadne ki koshish: " + tries;
+  mood(pick(["Hehe 😝","Phir miss!","Pakad lo na 😜","NO bahut tez hai 😆"]), "jump"); pick([SFX.boing, SFX.squeak, SFX.hehe])();
+}
+arena.onpointermove = arena.onpointerdown = function(e){
+  var b = no.getBoundingClientRect();
+  if (Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2)) < 95) dodge(e.clientX, e.clientY);
+};
+no.onpointerdown = no.onclick = function(e){ e.preventDefault(); e.stopPropagation(); dodge(e.clientX, e.clientY); };
+yes.onpointerenter = function(){ tone(988, .08, "sine", .1); };
+yes.onclick = done;
+
+function done(){
+  show(3); rain();
+  $("msg").textContent = (NAME ? NAME + "," : "Suno,") + "\n\nYeh gussa sambhal ke rakho. Aise isko waste mat karo, yeh bahut keemti hai. Samay aane pe kaam aayega 😄\n\nAur please meri mistakes ko avoid kiya karo. Main jaan-boojhkar kuch nahi karta, bas kabhi kabhi galti ho jaati hai 🥺\n\nAap hasti hui hi sabse acchi lagti ho. Please muh mat banaya karo. Aur khaas kar mere sapne mein hanste hue hi aaya karo 😌\n\nAapki hasi se acchi cheez mere paas kuch nahi hai 🤍";
+}
+
+$("more").onclick = function(){
+  show(4); $("s4").scrollTop = 0; SFX.aww();
+  $("sorry").textContent = "Suno Mam,\n\nAgar meri koi habit theek na lag rahi ho, toh please mujhe honestly bata diya karo. Mujhe sach mein idea nahi hai ki ladkiyon ko kis baat ka bura lagta hai aur kis baat ka nahi, par main koshish kar raha hoon ki aapko acche se acche samajh sakoon.\n\nMeri chhoti chhoti mistakes ko please nazar andaaz kar diya karo. Aap naraaz hoti ho toh mere din acche nahi jaate. Aap mera luck ho, aur literally mujhe bahut gandi feeling aati hai jab aap gussa ho jaati ho. Please aise gussa hoke door mat jaya karo, samjha karo.\n\nJo meeting wali baat thi, main sach mein busy tha aur maine pehle bata bhi diya tha. Mere liye kaam bhi zaroori hai aur aap bhi, dono saath mein. Par agli baar ek cheez pakki: aapka message unseen nahi chhodunga. Meeting mein bhi ek line bhej dunga ki busy hoon.\n\nUmeed hai aap samjhogi 🤍";
+  rain();
+};
+$("fg").onclick = function(){ mood("YAAAY! Maaf kar diya! 🎉", "dance"); SFX.yay(); $("fg").style.display = "none"; $("fgT").textContent = "Thank you 🥹\nAb ek smile toh banti hai, please? 🤍"; rain(); };
+
+var AC = null, muted = false;
+function tone(f, d, type, vol, to, delay){
+  if (muted) return;
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    var t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+    g.gain.setValueAtTime(vol || .15, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02);
+  } catch (e) {}
+}
+var SFX = {
+  open: function(){ [523, 659, 784, 1047].forEach(function(f, i){ tone(f, .28, "triangle", .14, 0, i * .09); }); },
+  page: function(){ tone(440, .1, "triangle", .1); tone(660, .14, "triangle", .1, 0, .08); },
+  pop: function(){ tone(900, .1, "square", .07, 150); tone(220, .12, "sine", .16, 60); },
+  boing: function(){ tone(260, .32, "sine", .2, 900); tone(900, .2, "sine", .1, 300, .14); },
+  squeak: function(){ tone(1400, .08, "square", .06, 2200); tone(1800, .1, "square", .05, 1200, .08); },
+  hehe: function(){ [880, 1100, 880, 1100].forEach(function(f, i){ tone(f, .07, "sine", .12, 0, i * .09); }); },
+  heart: function(){ tone(880, .15, "sine", .1); tone(1175, .22, "sine", .1, 0, .1); },
+  aww: function(){ tone(494, .35, "sine", .12, 392); tone(392, .45, "sine", .1, 330, .3); },
+  yay: function(){ [523, 659, 784, 1047, 1319, 1568].forEach(function(f, i){ tone(f, .22, "triangle", .13, 0, i * .08); }); tone(2093, .5, "sine", .06, 1568, .5); }
+};
+$("mute").onclick = function(){ muted = !muted; this.textContent = muted ? "🔇" : "🔊"; if (!muted) tone(660, .1, "sine", .1); };
+
+var mas = $("mas"), bub = $("bub"), pls = $("pals"), mt0;
+function sync(){ pls.className = mas.className; }
+function mood(t, st){
+  bub.textContent = t; bub.style.display = "block"; bub.classList.remove("pp"); void bub.offsetWidth; bub.classList.add("pp");
+  mas.classList.remove("jump", "cheer", "dance", "happy");
+  if (st === "jump"){ void mas.offsetWidth; mas.classList.add("jump"); clearTimeout(mt0); mt0 = setTimeout(function(){ mas.classList.remove("jump"); sync(); }, 650); }
+  else if (st) mas.classList.add(st);
+  sync();
+}
+mood("Hii! Gift kholo na 🎁", "happy");
+</script>
+</body>
+</html>
